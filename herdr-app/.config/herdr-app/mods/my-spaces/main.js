@@ -222,7 +222,7 @@ export default class Spaces extends View {
       ]);
       const name = repo.endsWith("/.git") ? base(repo.slice(0, -5)) : base(repo).replace(/\.git$/, "");
       const [ahead, behind] = counts.code === 0 ? counts.stdout.trim().split(/\s+/).map(Number) : [0, 0];
-      const info = { name, branch: branch.code === 0 ? branch.stdout.trim().replace(/^refs\/heads\//, "") : "(detached)", ahead, behind, repo: JSON.stringify([on, repo]), linked: repo !== `${top}/.git` };
+      const info = { name, branch: branch.code === 0 ? branch.stdout.trim().replace(/^refs\/heads\//, "") : "(detached)", ahead, behind, repo: JSON.stringify([on, repo]), top, linked: repo !== `${top}/.git` };
       this.git[key] = info;
       if (!on) this.watch(repo, cx);
     } catch {
@@ -265,12 +265,19 @@ export default class Spaces extends View {
     const mains = new Set(list.filter((r) => r.g && !r.g.linked).map((r) => r.g.repo));
     const nested = (r) => r.g?.linked && mains.has(r.g.repo);
     const out = [];
-    const placed = new Set(); // repos whose worktrees are listed (under the first of its spaces)
+    // A repo's worktrees go under the space made on its own folder, else under the
+    // first of its spaces: another space can sit in the repo (a cd) without owning it.
+    const owner = new Map();
+    for (const r of list) {
+      if (!r.g || r.g.linked) continue;
+      const cur = owner.get(r.g.repo);
+      if (!cur || (r.w.folder === r.g.top && cur.w.folder !== cur.g.top)) owner.set(r.g.repo, r);
+    }
     for (const r of list) {
       if (nested(r)) continue;
-      out.push({ ...r, tree: null });
-      if (!r.g || r.g.linked || placed.has(r.g.repo)) continue;
-      placed.add(r.g.repo);
+      const home = Boolean(r.g && !r.g.linked && owner.get(r.g.repo) === r);
+      out.push({ ...r, tree: null, home });
+      if (!home) continue;
       const kids = list.filter((k) => nested(k) && k.g.repo === r.g.repo);
       kids.forEach((k, n) => out.push({ ...k, tree: n === kids.length - 1 ? "└─" : "├─" }));
     }
@@ -307,7 +314,7 @@ export default class Spaces extends View {
     // under it; folded, they hide unless one of them is the shown space.
     const kids = {};
     for (const r of rows) if (r.tree && r.g) kids[r.g.repo] = (kids[r.g.repo] ?? 0) + 1;
-    for (const r of rows) if (!r.tree && r.g && !r.g.linked && kids[r.g.repo]) { r.kids = kids[r.g.repo]; r.repoFolded = this.foldedRepos.has(r.g.repo); }
+    for (const r of rows) if (r.home && kids[r.g.repo]) { r.kids = kids[r.g.repo]; r.repoFolded = this.foldedRepos.has(r.g.repo); }
     const hiddenTree = (r) => r.tree && r.g && this.foldedRepos.has(r.g.repo) && !r.w.active;
     const draw = (r) => (collapsed ? this.compact(r, t) : this.row(r, t));
     const remote = [...new Set([...rows.map(r => r.w.machine).filter(Boolean), ...this.machines.map(m => m.name), ...Object.keys(this.reconnecting)])].sort();
