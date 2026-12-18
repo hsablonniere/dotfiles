@@ -16,6 +16,7 @@
   "enabledPlugins": {
     "frontend-design@claude-plugins-official": true,
     "plugin-dev@claude-plugins-official": false,
+    "rust-analyzer-lsp@claude-plugins-official": true,
     "typescript-lsp@claude-plugins-official": true
   },
   "env": {
@@ -23,6 +24,7 @@
     "DISABLE_AUTOUPDATER": "1"
   },
   "extraKnownMarketplaces": {},
+  "feedbackDrafts": "off",
   "feedbackSurveyRate": 0,
   "fileCheckpointingEnabled": true,
   "hooks": {
@@ -50,6 +52,7 @@
     ]
   },
   "language": "French",
+  "model": "opus",
   "outputStyle": "minimaliste",
   "permissions": {
     "allow": [
@@ -57,7 +60,6 @@
       "Skill(pr)",
       "Skill(rebase)",
       "Skill(interview)",
-      "Fetch",
       "WebFetch",
       "WebSearch",
       "mcp__context7__resolve-library-id",
@@ -127,10 +129,6 @@
     ],
     "defaultMode": "auto",
     "deny": [
-      "DesignSync",
-      "NotebookEdit",
-      "EndConversation",
-      "RemoteTrigger",
       "Read(.env*)",
       "Bash(gh auth token)",
       "Bash(glab auth status --show-token)",
