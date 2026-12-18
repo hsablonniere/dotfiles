@@ -10,3 +10,5 @@
 .pi/
 .agents/
 .reviews/
+
+**/.claude/settings.local.json
