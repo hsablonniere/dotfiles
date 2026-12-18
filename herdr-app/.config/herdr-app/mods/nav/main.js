@@ -1,14 +1,16 @@
 // Keyboard navigation helpers, driven from keys.json:
 // - "tab-prev" / "tab-next": move the shown tab one position left or right.
 // - "space-<n>": show the n-th top-level space, skipping git worktree spaces
-//   (folders under ~/.herdr/worktrees/), so numbers match the main spaces.
+//   (folders under ~/.herdr/worktrees/ or <repo>/.worktrees/), so numbers match the main spaces.
 // - "panel-files" / "panel-changes": toggle the right side panel on that tab.
 // - "focus": toggle full screen: zoom the focused pane and hide sidebar, tab bar and status bar.
 // Key commands only reach shown copies, so this mod docks as an empty block.
 import { View, div } from "gpui-kit";
 import { spaces, panes, run, nextCommand, layout } from "herdr";
 
-const WORKTREES = "/.herdr/worktrees/";
+// Worktree checkouts: Herdr's own folder, or <repo>/.worktrees/ (herdr-worktree skill).
+const WORKTREES = ["/.herdr/worktrees/", "/.worktrees/"];
+const inWorktree = (folder) => WORKTREES.some((w) => folder.includes(w));
 const CHROME = ["sidebar", "tabs"];
 
 export default class Nav extends View {
@@ -49,7 +51,7 @@ export default class Nav extends View {
   }
 
   showSpace(n) {
-    const main = spaces().filter((s) => s.machine === null && !s.folder.includes(WORKTREES));
+    const main = spaces().filter((s) => s.machine === null && !inWorktree(s.folder));
     const space = main[n - 1];
     if (space) run("space.select", { id: space.id });
   }

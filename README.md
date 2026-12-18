@@ -86,7 +86,7 @@ Herdr is a desktop app for terminals and coding agents (spaces, tabs and splits)
 - `keys.json`: shortcuts, with the AZERTY digit row bound by keysym name (`alt-eacute`, `ctrl-agrave`)
 - `themes/hsablonniere-dark.json`: my terminal colors, ported from Ghostty
 - `layouts/tmux.json`: clone of the shipped `main` layout with bare panes and 1px split lines
-- `mods/nav`: moves tabs left/right, jumps to the n-th main space (git worktrees skipped)
+- `mods/nav`: moves tabs left/right, jumps to the n-th main space (git worktrees skipped, in `~/.herdr/worktrees/` or `<repo>/.worktrees/`)
 - `mods/my-spaces`, `mods/my-tabs`: clones of the shipped sidebar and tab bar, numbering spaces and tabs, folding worktrees
 
 ### [Neovim](https://neovim.io/)
@@ -139,7 +139,14 @@ After a restart, `herdr-core` gives a kept terminal a fresh shell and never reru
 - The record lives in `~/.local/state/herdr-pin/<HC_TERMINAL_ID>` (folder, command to rerun, original command). It is removed when the command returns, so quitting on purpose never brings it back. A core stop or a reboot kills the script first, so the record stays.
 - Agents replace the command with a resume one once their session exists (`claude --resume <id>`, `pi --session <id>`, `opencode --session <id>`) through a hook or extension. When resuming fails right away (empty session), the original command runs instead.
 - `fish/.config/fish/conf.d/40_herdr_pin.fish` runs `herdr-pin.sh --restore` in the shell recreated by the core.
-- Hooks to declare: `SessionStart` in `~/.claude/settings.json` (`~/.claude/hooks/herdr-pin.sh`), and for opencode the plugin `~/.config/opencode/plugins/herdr-pin.js` (stow does not link it, `~/.config/opencode/` also holds files managed by Herdr: `ln -s` it).
+- Hooks to declare: `SessionStart` in `~/.claude/settings.json` (`~/.claude/hooks/herdr-pin.sh`), and for opencode the plugin `~/.config/opencode/plugins/herdr-pin.js` (stow does not link it, `~/.config/opencode/` also holds files that are not mine: `ln -s` it).
+
+### Herdr worktrees
+
+Herdr's "New worktree" dialog puts every checkout in one folder for the whole machine (`worktrees.directory`, default `~/.herdr/worktrees/<repo>/<branch>`). I keep them inside the project instead, in `<repo>/.worktrees/<branch>`, through the `herdr-worktree` skill from [hsablonniere/skills](https://github.com/hsablonniere/skills):
+
+- `.worktrees/` is in `git/.gitignore_global`.
+- The sidebar nests these spaces under their repo through git, and `mods/nav` and `mods/my-spaces` leave them out of the space numbering.
 
 ## Management via Stow
 

@@ -25,7 +25,9 @@ function place(s, ps) {
   const tabs = new Set((s.tabs ?? []).map((c) => c.id));
   return ps.find((p) => tabs.has(p.tab) && p.cwd)?.cwd || s.folder;
 }
-const WORKTREES = "/.herdr/worktrees/";
+// Worktree checkouts: Herdr's own folder, or <repo>/.worktrees/ (herdr-worktree skill).
+const WORKTREES = ["/.herdr/worktrees/", "/.worktrees/"];
+const inWorktree = (folder) => WORKTREES.some((w) => folder.includes(w));
 const rowHeight = ({ tree }) => (tree ? 28 : 30);
 const RAIL_CELL = 32;
 const railCell = (el) => h_flex().flex_none().justify_center().child(el);
@@ -309,7 +311,7 @@ export default class Spaces extends View {
     // Number the local spaces that are not git worktrees, like the nav mod's
     // space-<n> keys do, so the badge shows the key that reaches the space.
     let n = 0;
-    for (const r of rows) if (r.w.machine === null && !r.w.folder.includes(WORKTREES)) r.num = ++n;
+    for (const r of rows) if (r.w.machine === null && !inWorktree(r.w.folder)) r.num = ++n;
     // Worktree folding: a repo's row gets a chevron when it has worktree rows
     // under it; folded, they hide unless one of them is the shown space.
     const kids = {};
