@@ -24,7 +24,9 @@ const formatTime = (ms: number) => {
   const date = new Date(ms)
   const pad = (n: number) => String(n).padStart(2, '0')
 
-  return `${pad(date.getHours())}:${pad(date.getMinutes())}`
+  const day = `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`
+
+  return `${day} · ${pad(date.getHours())}:${pad(date.getMinutes())}`
 }
 
 type Store = {
@@ -127,7 +129,7 @@ export const register: Register = on => {
     if (info) {
       parts.push(info.time)
       if (info.tools > 0) {
-        parts.push(`${info.tools} tool${info.tools === 1 ? '' : 's'} used`)
+        parts.push(`${info.tools} tool${info.tools === 1 ? '' : 's'}`)
       }
     }
 
