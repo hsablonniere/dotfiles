@@ -129,6 +129,7 @@ A blazing fast terminal file manager written in Rust.
 `scripts/` holds helper scripts, not meant to be stowed:
 
 - `claude-settings-export.sh` - Exports a public copy of `~/.claude/settings.json` without its private keys
+- `lid-lock.sh` - Locks the session every time the lid closes, run by the `lid-toggle` fish function while it keeps the laptop running
 - `herdr-pin.sh` - Pins a command to a Herdr terminal so that it comes back after a core restart or a reboot (see below)
 
 ### Herdr pin
