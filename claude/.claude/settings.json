@@ -9,10 +9,10 @@
   "autoMemoryEnabled": false,
   "awaySummaryEnabled": false,
   "cleanupPeriodDays": 36500,
-  "disableArtifact": true,
   "disableClaudeAiConnectors": true,
-  "disableWorkflows": true,
+  "editorMode": "normal",
   "effortLevel": "medium",
+  "enableArtifact": false,
   "enabledPlugins": {
     "frontend-design@claude-plugins-official": true,
     "plugin-dev@claude-plugins-official": false,
@@ -53,6 +53,11 @@
   },
   "language": "French",
   "model": "opus",
+  "modelSettings": {
+    "claude-opus-5-6": {
+      "effortLevel": "high"
+    }
+  },
   "outputStyle": "minimaliste",
   "permissions": {
     "allow": [
@@ -149,6 +154,7 @@
   "switchModelsOnFlag": true,
   "timeFormat": "auto",
   "tui": "fullscreen",
+  "viewMode": "focus",
   "voice": {
     "enabled": true,
     "mode": "hold"
