@@ -5,14 +5,10 @@
     "pr": "",
     "sessionUrl": false
   },
-  "autoCompactEnabled": false,
   "autoMemoryEnabled": false,
-  "awaySummaryEnabled": false,
   "cleanupPeriodDays": 36500,
   "disableClaudeAiConnectors": true,
   "editorMode": "normal",
-  "effortLevel": "medium",
-  "enableArtifact": false,
   "enabledPlugins": {
     "frontend-design@claude-plugins-official": true,
     "plugin-dev@claude-plugins-official": false,
@@ -24,7 +20,6 @@
     "DISABLE_AUTOUPDATER": "1"
   },
   "extraKnownMarketplaces": {},
-  "feedbackDrafts": "off",
   "feedbackSurveyRate": 0,
   "fileCheckpointingEnabled": true,
   "hooks": {
@@ -62,13 +57,9 @@
   "permissions": {
     "allow": [
       "Skill(commit)",
-      "Skill(pr)",
-      "Skill(rebase)",
       "Skill(interview)",
       "WebFetch",
       "WebSearch",
-      "mcp__context7__resolve-library-id",
-      "mcp__context7__get-library-docs",
       "Bash(awk:*)",
       "Bash(cat:*)",
       "Bash(curl:*)",
@@ -142,7 +133,6 @@
   },
   "preferredNotifChannel": "ghostty",
   "promptSuggestionEnabled": false,
-  "skipAutoPermissionPrompt": true,
   "skipDangerousModePermissionPrompt": true,
   "spinnerTipsEnabled": false,
   "statusLine": {
